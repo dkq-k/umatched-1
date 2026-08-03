@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <meta name="description" content="UNMATCHED - 미래 선택을 설계하는 AI 교육 의사결정 OS. 대한민국 고등학생을 위한 미래 의사결정 플랫폼." />
+  <meta name="theme-color" content="#4f46e5" />
+  <title>UNMATCHED – 미래 선택을 설계하는 AI 교육 의사결정 OS</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          animation: {
+            'fade-in': 'fadeIn 0.8s ease-out forwards',
+            'slide-up': 'slideUp 0.7s ease-out forwards',
+            'slide-in-left': 'slideInLeft 0.7s ease-out forwards',
+            'slide-in-right': 'slideInRight 0.7s ease-out forwards',
+            'float': 'float 6s ease-in-out infinite',
+            'pulse-soft': 'pulseSoft 3s ease-in-out infinite',
+            'gradient': 'gradient 8s ease infinite',
+          },
+          keyframes: {
+            fadeIn: {
+              '0%': { opacity: '0' },
+              '100%': { opacity: '1' },
+            },
+            slideUp: {
+              '0%': { opacity: '0', transform: 'translateY(30px)' },
+              '100%': { opacity: '1', transform: 'translateY(0)' },
+            },
+            slideInLeft: {
+              '0%': { opacity: '0', transform: 'translateX(-40px)' },
+              '100%': { opacity: '1', transform: 'translateX(0)' },
+            },
+            slideInRight: {
+              '0%': { opacity: '0', transform: 'translateX(40px)' },
+              '100%': { opacity: '1', transform: 'translateX(0)' },
+            },
+            float: {
+              '0%, 100%': { transform: 'translateY(0)' },
+              '50%': { transform: 'translateY(-12px)' },
+            },
+            pulseSoft: {
+              '0%, 100%': { opacity: '1' },
+              '50%': { opacity: '0.7' },
+            },
+            gradient: {
+              '0%, 100%': { backgroundPosition: '0% 50%' },
+              '50%': { backgroundPosition: '100% 50%' },
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css');
+    
+    body {
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .gradient-text {
+      background: linear-gradient(135deg, #6366f1, #8b5cf6, #ec4899);
+      background-size: 200% 200%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: gradient 8s ease infinite;
+    }
+
+    .gradient-bg {
+      background: linear-gradient(135deg, #4f46e5, #7c3aed, #db2777);
+      background-size: 200% 200%;
+      animation: gradient 10s ease infinite;
+    }
+
+    .card-hover {
+      transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .card-hover:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 25px 50px -12px rgba(99, 102, 241, 0.25);
+    }
+
+    /* Scroll reveal base */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+    }
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Mobile menu */
+    .mobile-menu {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .mobile-menu.open {
+      max-height: 320px;
+    }
+
+    /* Soft glow */
+    .glow {
+      box-shadow: 0 0 40px rgba(99, 102, 241, 0.3);
+    }
+
+    /* Smooth scroll */
+    html {
+      scroll-behavior: smooth;
+    }
+
+    /* Touch friendly */
+    @media (max-width: 768px) {
+      .card-hover:active {
+        transform: scale(0.98);
+      }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 overflow-x-hidden">
+
+  <!-- Navbar -->
+  <nav class="fixed top-0 w-full bg-white/90 backdrop-blur-lg border-b border-slate-200/80 z-50 transition-shadow duration-300" id="navbar">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a href="#" class="font-extrabold text-xl tracking-tight">
+        <span class="gradient-text">UNMATCHED</span>
+      </a>
+      
+      <!-- Desktop nav -->
+      <div class="hidden md:flex gap-8 text-sm font-medium text-slate-600">
+        <a href="#problem" class="hover:text-indigo-600 transition-colors">문제</a>
+        <a href="#solution" class="hover:text-indigo-600 transition-colors">솔루션</a>
+        <a href="#features" class="hover:text-indigo-600 transition-colors">핵심 기능</a>
+        <a href="#vision" class="hover:text-indigo-600 transition-colors">비전</a>
+      </div>
+      
+      <div class="flex items-center gap-3">
+        <a href="#cta" class="hidden sm:inline-flex bg-indigo-600 text-white text-sm font-semibold px-5 py-2 rounded-full hover:bg-indigo-700 transition-all hover:scale-105 active:scale-95">
+          시작하기
+        </a>
+        <!-- Hamburger -->
+        <button id="menuBtn" class="md:hidden p-2 rounded-lg hover:bg-slate-100 transition" aria-label="메뉴 열기">
+          <svg class="w-6 h-6 text-slate-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+    
+    <!-- Mobile menu -->
+    <div id="mobileMenu" class="mobile-menu md:hidden bg-white border-t border-slate-100">
+      <div class="px-4 py-4 flex flex-col gap-1">
+        <a href="#problem" class="mobile-link py-3 px-3 rounded-lg text-slate-700 font-medium hover:bg-indigo-50 hover:text-indigo-600 transition">문제</a>
+        <a href="#solution" class="mobile-link py-3 px-3 rounded-lg text-slate-700 font-medium hover:bg-indigo-50 hover:text-indigo-600 transition">솔루션</a>
+        <a href="#features" class="mobile-link py-3 px-3 rounded-lg text-slate-700 font-medium hover:bg-indigo-50 hover:text-indigo-600 transition">핵심 기능</a>
+        <a href="#vision" class="mobile-link py-3 px-3 rounded-lg text-slate-700 font-medium hover:bg-indigo-50 hover:text-indigo-600 transition">비전</a>
+        <a href="#cta" class="mobile-link mt-2 bg-indigo-600 text-white text-center font-semibold py-3 rounded-full hover:bg-indigo-700 transition">시작하기</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="pt-28 sm:pt-32 pb-16 sm:pb-24 px-4 sm:px-6 relative overflow-hidden">
+    <!-- Decorative blobs -->
+    <div class="absolute top-20 left-1/4 w-72 h-72 bg-indigo-200/40 rounded-full blur-3xl animate-pulse-soft pointer-events-none"></div>
+    <div class="absolute bottom-10 right-1/4 w-96 h-96 bg-pink-200/30 rounded-full blur-3xl animate-pulse-soft pointer-events-none" style="animation-delay: 1.5s;"></div>
+    
+    <div class="max-w-4xl mx-auto text-center relative">
+      <div class="inline-block bg-indigo-50 text-indigo-700 text-xs sm:text-sm font-semibold px-4 py-1.5 rounded-full mb-5 sm:mb-6 animate-fade-in opacity-0" style="animation-delay: 0.1s; animation-fill-mode: forwards;">
+        Future Decision OS for Education
+      </div>
+      
+      <h1 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold leading-tight mb-5 sm:mb-6 animate-slide-up opacity-0" style="animation-delay: 0.25s; animation-fill-mode: forwards;">
+        결과를 예측하는 AI가 아니라,<br class="hidden sm:block">
+        <span class="gradient-text">미래 선택을 설계하는 AI</span>
+      </h1>
+      
+      <p class="text-base sm:text-lg md:text-xl text-slate-600 mb-8 sm:mb-10 max-w-2xl mx-auto leading-relaxed animate-slide-up opacity-0" style="animation-delay: 0.4s; animation-fill-mode: forwards;">
+        대한민국 고등학생을 위한 AI 기반 미래 의사결정 플랫폼.<br class="hidden sm:block">
+        당신의 선택이 어떤 미래를 만드는지 처음으로 확인해보세요.
+      </p>
+      
+      <div class="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center animate-slide-up opacity-0" style="animation-delay: 0.55s; animation-fill-mode: forwards;">
+        <a href="#cta" class="bg-indigo-600 text-white font-semibold px-7 sm:px-8 py-3.5 rounded-full hover:bg-indigo-700 transition-all hover:scale-105 active:scale-95 shadow-lg shadow-indigo-200/60 text-center">
+          내 미래 우주 탐색하기
+        </a>
+        <a href="#features" class="bg-white border border-slate-200 text-slate-700 font-semibold px-7 sm:px-8 py-3.5 rounded-full hover:bg-slate-50 transition-all hover:scale-105 active:scale-95 text-center">
+          기능 살펴보기
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Problem -->
+  <section id="problem" class="py-16 sm:py-20 bg-white">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="text-center mb-10 sm:mb-14 reveal">
+        <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold mb-3 sm:mb-4">핵심 문제</h2>
+        <p class="text-base sm:text-xl text-slate-600 px-2">“학생은 미래를 선택해야 하지만, 자신의 선택 결과를 볼 수 없다.”</p>
+      </div>
+      
+      <div class="grid sm:grid-cols-2 gap-5 sm:gap-8">
+        <div class="bg-slate-50 rounded-2xl p-6 sm:p-8 border border-slate-100 reveal card-hover">
+          <h3 class="font-bold text-lg mb-3 text-rose-600">기존 방식의 한계</h3>
+          <ul class="space-y-2.5 sm:space-y-3 text-slate-600 text-sm sm:text-base">
+            <li class="flex items-start gap-2"><span class="text-rose-400 mt-0.5">•</span> 현재 성적 → 합격 가능 대학만 보여줌</li>
+            <li class="flex items-start gap-2"><span class="text-rose-400 mt-0.5">•</span> “그래서 내가 지금 무엇을 해야 하지?”에 답하지 못함</li>
+            <li class="flex items-start gap-2"><span class="text-rose-400 mt-0.5">•</span> 결과 중심, 정보 과잉</li>
+          </ul>
+        </div>
+        <div class="bg-indigo-50 rounded-2xl p-6 sm:p-8 border border-indigo-100 reveal card-hover" style="transition-delay: 0.15s;">
+          <h3 class="font-bold text-lg mb-3 text-indigo-700">UNMATCHED의 새로운 정의</h3>
+          <ul class="space-y-2.5 sm:space-y-3 text-slate-700 text-sm sm:text-base">
+            <li class="flex items-start gap-2"><span class="text-indigo-500 mt-0.5">•</span> 문제는 정보 부족이 아니다</li>
+            <li class="flex items-start gap-2"><span class="text-indigo-500 mt-0.5">•</span> 문제는 <strong>의사결정 시스템의 부재</strong>이다</li>
+            <li class="flex items-start gap-2"><span class="text-indigo-500 mt-0.5">•</span> “내 선택이 미래에 어떤 영향을 주는지” 보여주는 시스템 필요</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Solution -->
+  <section id="solution" class="py-16 sm:py-20">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 text-center">
+      <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold mb-3 sm:mb-4 reveal">UNMATCHED = AI Future Compass</h2>
+      <p class="text-base sm:text-lg text-slate-600 max-w-3xl mx-auto mb-10 sm:mb-12 leading-relaxed reveal">
+        학생의 미래를 결정하지 않습니다.<br class="hidden sm:block">
+        학생이 더 나은 선택을 할 수 있도록 미래 방향을 보여주는 <strong>AI 나침반</strong>입니다.
+      </p>
+      
+      <div class="bg-white rounded-2xl sm:rounded-3xl p-8 sm:p-10 shadow-xl border border-slate-100 max-w-3xl mx-auto reveal card-hover">
+        <div class="w-14 h-14 sm:w-16 sm:h-16 mx-auto mb-4 bg-gradient-to-br from-indigo-500 to-pink-500 rounded-2xl flex items-center justify-center text-2xl sm:text-3xl animate-float">
+          🌌
+        </div>
+        <p class="text-xl sm:text-2xl font-bold gradient-text mb-2">Personal Future Universe</p>
+        <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+          학생 한 명을 하나의 미래 우주로 바라봅니다.<br>
+          현재의 역량 · 관심 · 경험 · 성적 · 선택에 따라<br>
+          서로 다른 미래 가능성을 시각화합니다.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section id="features" class="py-16 sm:py-20 bg-white">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="text-center mb-10 sm:mb-14 reveal">
+        <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold mb-3 sm:mb-4">핵심 기능</h2>
+        <p class="text-slate-500 text-sm sm:text-base">학생이 자신의 선택으로 미래를 설계할 수 있도록 돕습니다</p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 lg:gap-8">
+        <!-- Feature 1 -->
+        <div class="card-hover bg-slate-50 rounded-2xl p-6 sm:p-8 border border-slate-100 reveal">
+          <div class="w-12 h-12 bg-indigo-100 rounded-xl flex items-center justify-center text-2xl mb-4 sm:mb-5">🌳</div>
+          <h3 class="font-bold text-lg sm:text-xl mb-2 sm:mb-3">Future Skill Tree™</h3>
+          <p class="text-slate-600 text-sm leading-relaxed">
+            학생의 선택이 미래 경로를 변화시키는 인터랙티브 맵.<br>
+            대학 · 학과 · 필요 역량 · 성장 경로를 한눈에 보여주고<br>
+            OPEN / LOCK 상태로 현재 가능 여부를 표시합니다.
+          </p>
+        </div>
+
+        <!-- Feature 2 -->
+        <div class="card-hover bg-slate-50 rounded-2xl p-6 sm:p-8 border border-slate-100 reveal" style="transition-delay: 0.1s;">
+          <div class="w-12 h-12 bg-violet-100 rounded-xl flex items-center justify-center text-2xl mb-4 sm:mb-5">🔓</div>
+          <h3 class="font-bold text-lg sm:text-xl mb-2 sm:mb-3">Real Data Unlock System</h3>
+          <p class="text-slate-600 text-sm leading-relaxed">
+            허위 예측이 아닌 실제 데이터 기반 분석.<br>
+            학생 데이터와 대학 요구 역량을 비교해<br>
+            정확한 Unlock 조건(수학 향상, 프로젝트 경험 등)을 제시합니다.
+          </p>
+        </div>
+
+        <!-- Feature 3 -->
+        <div class="card-hover bg-slate-50 rounded-2xl p-6 sm:p-8 border border-slate-100 reveal sm:col-span-2 lg:col-span-1" style="transition-delay: 0.2s;">
+          <div class="w-12 h-12 bg-pink-100 rounded-xl flex items-center justify-center text-2xl mb-4 sm:mb-5">🧭</div>
+          <h3 class="font-bold text-lg sm:text-xl mb-2 sm:mb-3">AI Growth Compass</h3>
+          <p class="text-slate-600 text-sm leading-relaxed">
+            “어디로 갈 수 있는가”를 넘어<br>
+            “지금 무엇을 해야 하는가”를 추천.<br>
+            강점과 부족을 분석해 다음 행동(프로젝트, 대회, 학습)을 제시합니다.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Comparison -->
+  <section class="py-16 sm:py-20">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6">
+      <h2 class="text-2xl sm:text-3xl font-bold text-center mb-8 sm:mb-10 reveal">기존 입시 AI vs UNMATCHED</h2>
+      
+      <div class="overflow-x-auto -mx-4 px-4 reveal">
+        <table class="w-full text-left border-collapse min-w-[320px]">
+          <thead>
+            <tr class="border-b-2 border-slate-200">
+              <th class="py-3 sm:py-4 pr-4 font-semibold text-slate-500 text-sm sm:text-base">기존 서비스</th>
+              <th class="py-3 sm:py-4 font-semibold text-indigo-600 text-sm sm:text-base">UNMATCHED</th>
+            </tr>
+          </thead>
+          <tbody class="text-sm sm:text-base">
+            <tr class="border-b border-slate-100">
+              <td class="py-3 sm:py-4 pr-4 text-slate-600">합격 예측</td>
+              <td class="py-3 sm:py-4 font-medium">미래 시뮬레이션</td>
+            </tr>
+            <tr class="border-b border-slate-100">
+              <td class="py-3 sm:py-4 pr-4 text-slate-600">결과 중심</td>
+              <td class="py-3 sm:py-4 font-medium">과정 중심</td>
+            </tr>
+            <tr class="border-b border-slate-100">
+              <td class="py-3 sm:py-4 pr-4 text-slate-600">대학 추천</td>
+              <td class="py-3 sm:py-4 font-medium">선택 설계</td>
+            </tr>
+            <tr class="border-b border-slate-100">
+              <td class="py-3 sm:py-4 pr-4 text-slate-600">현재 분석</td>
+              <td class="py-3 sm:py-4 font-medium">미래 변화 분석</td>
+            </tr>
+            <tr>
+              <td class="py-3 sm:py-4 pr-4 text-slate-600">정보 제공</td>
+              <td class="py-3 sm:py-4 font-medium">의사결정 지원</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      
+      <p class="text-center mt-8 sm:mt-10 text-base sm:text-lg font-semibold text-indigo-700 reveal leading-relaxed">
+        “합격 가능성을 알려주는 AI가 아니라,<br class="sm:hidden">합격 가능성을 만들어가는 AI”
+      </p>
+    </div>
+  </section>
+
+  <!-- Vision -->
+  <section id="vision" class="py-16 sm:py-20 gradient-bg text-white relative overflow-hidden">
+    <div class="absolute inset-0 bg-black/10"></div>
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 text-center relative">
+      <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold mb-4 sm:mb-6 reveal">우리의 목표</h2>
+      <p class="text-base sm:text-xl mb-8 sm:mb-10 opacity-90 reveal leading-relaxed">
+        모든 학생이 자신의 미래를 탐색하고 설계할 수 있는 시대를 만든다.
+      </p>
+      <div class="bg-white/10 backdrop-blur-md rounded-2xl p-6 sm:p-8 text-left max-w-2xl mx-auto reveal border border-white/20">
+        <p class="mb-3 sm:mb-4 text-sm sm:text-base"><span class="opacity-70">현재 교육:</span> “너의 점수로 가능한 곳”</p>
+        <p class="text-lg sm:text-xl font-bold">UNMATCHED: “너의 선택으로 만들어갈 수 있는 미래”</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section id="cta" class="py-16 sm:py-24">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 text-center">
+      <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold mb-3 sm:mb-4 reveal">학생 한 명은 하나의 미래 우주입니다</h2>
+      <p class="text-base sm:text-lg text-slate-600 mb-8 sm:mb-10 reveal leading-relaxed">
+        UNMATCHED는 그 안에 존재하는 수많은 가능성을 발견하고,<br class="hidden sm:block">
+        학생이 자신의 선택으로 미래를 만들어가도록 돕는 AI 나침반입니다.
+      </p>
+      <a href="#" class="inline-block bg-indigo-600 text-white font-bold text-base sm:text-lg px-8 sm:px-10 py-3.5 sm:py-4 rounded-full hover:bg-indigo-700 transition-all hover:scale-105 active:scale-95 shadow-xl shadow-indigo-200/50 reveal">
+        지금 바로 시작하기
+      </a>
+      <p class="mt-5 sm:mt-6 text-xs sm:text-sm text-slate-400 reveal">Primary: 대한민국 고등학생 · Secondary: 학부모</p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-200 py-8 sm:py-10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 text-center text-sm text-slate-500">
+      <p class="font-bold text-slate-700 mb-1">UNMATCHED</p>
+      <p class="text-xs sm:text-sm">The Future Decision OS for Education</p>
+      <p class="mt-4 text-xs">© 2026 UNMATCHED. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile menu toggle
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    let isOpen = false;
+
+    menuBtn.addEventListener('click', () => {
+      isOpen = !isOpen;
+      mobileMenu.classList.toggle('open', isOpen);
+      menuBtn.innerHTML = isOpen
+        ? `<svg class="w-6 h-6 text-slate-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>`
+        : `<svg class="w-6 h-6 text-slate-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>`;
+    });
+
+    // Close mobile menu on link click
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', () => {
+        isOpen = false;
+        mobileMenu.classList.remove('open');
+        menuBtn.innerHTML = `<svg class="w-6 h-6 text-slate-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>`;
+      });
+    });
+
+    // Scroll reveal
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('active');
+        }
+      });
+    }, {
+      threshold: 0.12,
+      rootMargin: '0px 0px -40px 0px'
+    });
+
+    reveals.forEach(el => observer.observe(el));
+
+    // Navbar shadow on scroll
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 20) {
+        navbar.classList.add('shadow-md');
+      } else {
+        navbar.classList.remove('shadow-md');
+      }
+    }, { passive: true });
+  </script>
+</body>
+</html>
